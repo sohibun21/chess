@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chess Analyzer</title>
+<meta name="theme-color" content="#262522">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/192.png">
+<link rel="apple-touch-icon" href="icons/192.png">
+<link rel="stylesheet" href="css/analysis.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><img src="pieces/wN.svg" alt="" width="26" height="26"><span>Chess Analyzer</span></div>
+  <div class="top-actions">
+    <button id="btnImport" class="btn">Impor PGN</button>
+    <button id="btnNew" class="btn ghost">Mulai ulang</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="board-col">
+    <div class="player" id="playerTop"></div>
+    <div class="board-row">
+      <div id="evalbar" aria-label="Bar evaluasi">
+        <div id="evalWhite"></div>
+        <span id="evalTxt" class="eval-txt"></span>
+      </div>
+      <div id="boardWrap">
+        <div id="board" role="grid" aria-label="Papan catur"></div>
+        <svg id="arrows" viewBox="0 0 800 800" aria-hidden="true"></svg>
+      </div>
+    </div>
+    <div class="player" id="playerBottom"></div>
+  </section>
+
+  <aside class="side">
+    <div class="card opening-card"><span id="openingName">Posisi awal</span></div>
+
+    <div class="card">
+      <div id="graphWrap"><svg id="graph" viewBox="0 0 400 64" preserveAspectRatio="none"></svg></div>
+      <div id="progressBox" class="progress hidden">
+        <div class="bar"><div id="progressFill"></div></div>
+        <div class="progress-row"><span id="progressTxt"></span><button id="btnCancel" class="link">Batal</button></div>
+      </div>
+    </div>
+
+    <div id="coach" class="card coach hidden"></div>
+
+    <div class="card">
+      <div class="engine-head">
+        <label class="switch"><input type="checkbox" id="engineToggle" checked><span></span></label>
+        <strong>Mesin</strong>
+        <span class="muted" id="engineInfo">Stockfish 19 Lite</span>
+      </div>
+      <div id="engineLines" class="engine-lines"></div>
+    </div>
+
+    <div class="card moves-card">
+      <div id="variationBar" class="variation hidden">
+        <span>Anda sedang menjelajah variasi.</span>
+        <button id="btnBackMain" class="link">Kembali ke game</button>
+      </div>
+      <div id="moves" class="moves"></div>
+    </div>
+
+    <div class="card nav-card">
+      <div class="controls">
+        <button class="ctl" id="bStart" title="Awal (Home)">⏮</button>
+        <button class="ctl" id="bPrev" title="Sebelumnya (←)">◀</button>
+        <button class="ctl" id="bNext" title="Berikutnya (→)">▶</button>
+        <button class="ctl" id="bEnd" title="Akhir (End)">⏭</button>
+        <button class="ctl wide" id="bFlip" title="Putar papan (F)">⇅ Putar</button>
+      </div>
+    </div>
+
+    <div id="summary" class="card summary hidden"></div>
+
+    <div class="card settings">
+      <label for="depthSel">Kedalaman ulasan</label>
+      <select id="depthSel">
+        <option value="12">Cepat (12)</option>
+        <option value="16" selected>Standar (16)</option>
+        <option value="20">Mendalam (20, lambat di HP)</option>
+      </select>
+      <button id="btnReview" class="btn primary" disabled>Ulas ulang</button>
+    </div>
+
+    <p class="fair">Untuk menganalisis game yang sudah selesai dan posisi latihan. Jangan dipakai sebagai bantuan saat bermain game rated: itu melanggar aturan fair play.</p>
+  </aside>
+</main>
+
+<dialog id="importDlg">
+  <form method="dialog" id="importForm">
+    <h2>Impor game</h2>
+    <label for="pgnIn">Tempel PGN (atau FEN)</label>
+    <textarea id="pgnIn" rows="9" spellcheck="false" placeholder="[Event &quot;...&quot;]&#10;&#10;1. e4 e5 2. Nf3 ..."></textarea>
+    <label for="fileIn">Atau pilih berkas .pgn</label>
+    <input id="fileIn" type="file" accept=".pgn,.txt,text/plain">
+    <label for="urlIn">Atau URL game Lichess</label>
+    <input id="urlIn" type="url" placeholder="https://lichess.org/abcd1234">
+    <p id="importErr" class="err hidden"></p>
+    <div class="dlg-actions">
+      <button type="button" id="importCancel" class="btn ghost">Batal</button>
+      <button type="submit" id="importGo" class="btn primary">Analisis</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="promo" class="promo hidden" role="dialog" aria-label="Pilih promosi"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

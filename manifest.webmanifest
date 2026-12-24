@@ -1,0 +1,16 @@
+{
+  "name": "Chess Analyzer",
+  "short_name": "Chess Analyzer",
+  "description": "Analisis game catur dengan Stockfish di browser: ulasan langkah, akurasi, papan interaktif. Bisa offline.",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#302e2b",
+  "theme_color": "#262522",
+  "icons": [
+    { "src": "icons/192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
