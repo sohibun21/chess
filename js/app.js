@@ -193,8 +193,14 @@ function renderMoves() {
   }
   box.innerHTML = html;
   renderVariation(box);
+  // Gulir hanya di dalam daftar langkah. scrollIntoView() ikut menggulir seluruh halaman
+  // (papan terdorong keluar layar di HP), jadi dihitung manual.
   const cur = box.querySelector('.cur');
-  if (cur) cur.scrollIntoView({ block: 'nearest' });
+  if (cur) {
+    const cr = cur.getBoundingClientRect(), br = box.getBoundingClientRect();
+    if (cr.top < br.top) box.scrollTop -= br.top - cr.top;
+    else if (cr.bottom > br.bottom) box.scrollTop += cr.bottom - br.bottom;
+  }
 }
 function renderVariation(box) {
   if (!S.explore) return;

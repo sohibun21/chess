@@ -1,5 +1,5 @@
 // Service worker Chess Analyzer: aplikasi tetap bisa dibuka tanpa internet.
-const VERSION = 'chess-analyzer-v1';
+const VERSION = 'chess-analyzer-v2';
 const HEAVY = ['engine/stockfish-19-lite-single.wasm', 'engine/stockfish-19-lite-single.js', 'lib/openings.json'];
 const ASSETS = [
   './', 'index.html', 'manifest.webmanifest', 'css/analysis.css',
