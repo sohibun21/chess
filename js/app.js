@@ -2,7 +2,7 @@ import { Chess } from '../lib/chess.js';
 import { Engine } from './engine.js';
 import {
   parseInput, classifyGame, summarize, winPct, evLabel, pvToSan, epd,
-  CLASSES, CLASS_ORDER,
+  CLASSES, CLASS_ORDER, classIcon,
 } from './core.js';
 
 const $ = (id) => document.getElementById(id);
@@ -90,7 +90,7 @@ function renderBoard() {
         const rv0 = S.review.moves[S.ply - 1];
         const cl = CLASSES[rv0.cls];
         const bd = document.createElement('div');
-        bd.className = 'badge'; bd.style.background = cl.color; bd.textContent = cl.sym; bd.title = cl.label;
+        bd.className = 'badge'; bd.innerHTML = classIcon(rv0.cls, 40); bd.title = cl.label;
         d.appendChild(bd);
       }
       frag.appendChild(d);
@@ -175,8 +175,8 @@ function renderOpening() {
 // ---------- Daftar langkah ----------
 function badgeHtml(i) {
   if (!S.review) return '';
-  const cl = CLASSES[S.review.moves[i].cls];
-  return `<span class="mb" style="background:${cl.color}" title="${cl.label}">${cl.sym}</span>`;
+  const k = S.review.moves[i].cls;
+  return `<span class="mb" title="${CLASSES[k].label}">${classIcon(k, 18)}</span>`;
 }
 function renderMoves() {
   const g = S.game;
@@ -257,7 +257,7 @@ function renderCoach() {
     extra = o ? `<div class="cbest">${esc(o[1])}</div>` : '';
   }
   el.style.borderLeftColor = cl.color;
-  el.innerHTML = `<div class="ctitle"><span class="cdot" style="background:${cl.color}">${cl.sym}</span><span>${esc(label)} — ${cl.label}</span><span class="muted" style="margin-left:auto">${evLabel(r.evAfter)}</span></div>${extra}`;
+  el.innerHTML = `<div class="ctitle"><span class="cdot">${classIcon(r.cls, 26)}</span><span>${esc(label)} — ${cl.label}</span><span class="muted" style="margin-left:auto">${evLabel(r.evAfter)}</span></div>${extra}`;
   el.classList.remove('hidden');
   const show = $('cShow'), retry = $('cRetry');
   if (show) show.onclick = () => { S.showBest = !S.showBest; renderCoach(); renderArrows(); };
@@ -274,7 +274,7 @@ function renderSummary() {
   for (const k of CLASS_ORDER) {
     const a = S.summary.w.counts[k], b = S.summary.b.counts[k];
     const cl = CLASSES[k];
-    rows += `<tr><td><span class="sdot" style="background:${cl.color}"></span>${cl.label}</td><td class="${a ? '' : 'zero'}">${a}</td><td class="${b ? '' : 'zero'}">${b}</td></tr>`;
+    rows += `<tr><td><span class="sico">${classIcon(k, 18)}</span>${cl.label}</td><td class="${a ? '' : 'zero'}">${a}</td><td class="${b ? '' : 'zero'}">${b}</td></tr>`;
   }
   const f = (x) => (x == null ? '–' : x.toFixed(1));
   el.innerHTML = `<table><thead><tr><th></th><th>${nm('w')}</th><th>${nm('b')}</th></tr></thead><tbody>

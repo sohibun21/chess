@@ -98,8 +98,8 @@ export function uciToSan(fen, uci) {
 
 // ---------- Klasifikasi ----------
 export const CLASSES = {
-  brilliant:  { label: 'Brilian',          sym: '!!', color: '#1baca6' },
-  great:      { label: 'Hebat',            sym: '!',  color: '#5c8bb0' },
+  brilliant:  { label: 'Brilian',          sym: '!!', color: '#26c2a3' },
+  great:      { label: 'Hebat',            sym: '!',  color: '#749bbf' },
   best:       { label: 'Terbaik',          sym: '★',  color: '#81b64c' },
   excellent:  { label: 'Sangat baik',      sym: '+',  color: '#96bc4b' },
   good:       { label: 'Baik',             sym: '✓',  color: '#a3b585' },
@@ -110,6 +110,27 @@ export const CLASSES = {
   blunder:    { label: 'Blunder',          sym: '??', color: '#fa412d' },
 };
 export const CLASS_ORDER = ['brilliant', 'great', 'best', 'excellent', 'good', 'book', 'inaccuracy', 'mistake', 'miss', 'blunder'];
+
+// ---------- Ikon klasifikasi (SVG buatan sendiri, gaya lingkaran + glif putih) ----------
+const EXCL = (x, sc = 1) => `<g transform="translate(${x} 10) scale(${sc}) translate(${-x} -10)"><rect x="${x - 1.15}" y="3.6" width="2.3" height="7.9" rx="1.15" fill="#fff"/><circle cx="${x}" cy="15" r="1.5" fill="#fff"/></g>`;
+const QUES = (x, sc = 1) => `<g transform="translate(${x} 10) scale(${sc}) translate(${-x} -10)"><path d="M${x - 2.7} 7.4a2.75 2.75 0 1 1 4.1 2.4c-1.1.7-1.4 1.2-1.4 2.4" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/><circle cx="${x}" cy="15.4" r="1.45" fill="#fff"/></g>`;
+const GLYPH = {
+  brilliant: EXCL(6.3, 0.9) + EXCL(13.7, 0.9),
+  great: EXCL(10, 1),
+  best: '<path fill="#fff" d="M10 3.2l2 4.2 4.6.6-3.4 3.2.9 4.6L10 13.4 5.9 15.8l.9-4.6L3.4 8l4.6-.6z"/>',
+  // jempol (Material Design Icons "thumb_up", Apache-2.0), diperkecil ke tengah lingkaran
+  excellent: '<g transform="translate(4.4 4.2) scale(.52)"><path fill="#fff" d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></g>',
+  good: '<path d="M5.2 10.4l3.2 3.2 6.4-6.8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
+  book: '<path fill="#fff" d="M3.6 5.6C6.2 4.6 8.4 4.9 10 6.2v9.4c-1.6-1.2-3.8-1.5-6.4-.6z"/><path fill="#fff" d="M16.4 5.6C13.8 4.6 11.6 4.9 10 6.2v9.4c1.6-1.2 3.8-1.5 6.4-.6z" opacity=".85"/>',
+  inaccuracy: QUES(6.6, 0.82) + EXCL(14, 0.82),
+  mistake: QUES(10, 1),
+  miss: '<path d="M6.2 6.2l7.6 7.6M13.8 6.2l-7.6 7.6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>',
+  blunder: QUES(6.3, 0.82) + QUES(13.7, 0.82),
+};
+export function classIcon(cls, size = 20) {
+  const c = CLASSES[cls];
+  return `<svg class="cico" width="${size}" height="${size}" viewBox="0 0 20 20" role="img" aria-label="${c.label}"><circle cx="10" cy="10" r="10" fill="${c.color}"/>${GLYPH[cls]}</svg>`;
+}
 
 export function moveAccuracy(lossPct) {
   const a = 103.1668 * Math.exp(-0.04354 * lossPct) - 3.1669;
@@ -180,7 +201,7 @@ export function classifyGame(game, evals, openings = {}) {
         if (wPlayed - w2 >= 15 && wPlayed >= 35) cls = 'great';
       }
       // Brilian: korbankan bidak tapi posisi tetap baik
-      if ((cls === 'best' || cls === 'excellent' || cls === 'great') && wA >= 45 && wB < 90) {
+      if ((cls === 'best' || cls === 'excellent' || cls === 'great') && wA >= 45 && wB < 97) {
         const prev = game.moves[i - 1];
         const isRecapture = prev && prev.captured && prev.to === m.to;
         if (!isRecapture && isSacrifice(m)) cls = 'brilliant';

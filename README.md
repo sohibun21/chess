@@ -21,4 +21,4 @@ Papan interaktif (ketuk atau seret), bar evaluasi, ulasan otomatis, klasifikasi 
 - Untuk game selesai dan posisi latihan, bukan bantuan di game rated.
 
 ## Lisensi pihak ketiga
-Stockfish.js (GPL-3.0), chess.js (BSD-2), bidak cburnett (CC BY-SA 3.0), data pembukaan lichess-org/chess-openings (CC0). Karena memuat Stockfish, distribusi ulang mengikuti GPL-3.0.
+Stockfish.js (GPL-3.0), chess.js (BSD-2), bidak cburnett (CC BY-SA 3.0), data pembukaan lichess-org/chess-openings (CC0), glif jempol dari Material Design Icons (Apache-2.0). Karena memuat Stockfish, distribusi ulang mengikuti GPL-3.0.

@@ -65,7 +65,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .piece { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; z-index: 2; }
 .piece.dragging { opacity: .35; }
 .drag-ghost { position: fixed; z-index: 50; pointer-events: none; transform: translate(-50%, -50%); }
-.badge { position: absolute; right: -9%; top: -9%; width: 38%; height: 38%; z-index: 4; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: calc(var(--bs) / 45); color: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .45); pointer-events: none; }
+.badge { position: absolute; right: -9%; top: -9%; width: 38%; height: 38%; z-index: 4; pointer-events: none; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .5)); }
+.badge .cico { width: 100%; height: 100%; display: block; }
+.cico { display: block; flex: none; }
 #arrows { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
 
 /* ---- Pemain ---- */
@@ -88,7 +90,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 .coach { border-left: 4px solid var(--green); }
 .coach .ctitle { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; }
-.coach .cdot { width: 22px; height: 22px; border-radius: 50%; display: inline-grid; place-items: center; color: #fff; font-size: 11px; font-weight: 800; }
+.coach .cdot { display: inline-flex; }
 .coach .cbest { margin-top: 8px; color: var(--muted); }
 .coach .cbest b { color: var(--text); }
 .coach .cbtns { display: flex; gap: 8px; margin-top: 10px; }
@@ -117,7 +119,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .mv { display: flex; align-items: center; gap: 6px; padding: 5px 8px; border-radius: 4px; cursor: pointer; font-weight: 600; margin: 1px 4px; }
 .mv:hover { background: #34322f; }
 .mv.cur { background: #4b4845; }
-.mv .mb { width: 16px; height: 16px; border-radius: 50%; display: grid; place-items: center; font-size: 9px; font-weight: 800; color: #fff; flex: none; }
+.mv .mb { display: inline-flex; flex: none; }
 .mv.var { color: #f0e7a0; }
 
 .nav-card { padding: 8px; }
@@ -131,7 +133,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .summary th { text-align: center; font-weight: 700; padding-bottom: 6px; }
 .summary td { padding: 3px 0; text-align: center; }
 .summary td:first-child { text-align: left; }
-.summary .sdot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 8px; vertical-align: -1px; }
+.summary .sico { display: inline-block; vertical-align: -4px; margin-right: 8px; }
+.summary .sico .cico { display: inline-block; }
 .summary .acc td { font-weight: 800; font-size: 16px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 .summary .zero { color: #6f6d69; }
 .summary .note { margin: 8px 0 0; color: var(--muted); font-size: 12px; }
