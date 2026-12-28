@@ -13,7 +13,9 @@ Analisis game catur dengan Stockfish 19 Lite (WebAssembly) di browser. Tanpa aku
 `edge://extensions` → Mode pengembang → **Muat yang belum dikemas** → pilih folder `chess-analyzer-edge`.
 
 ## Fitur
-Papan interaktif (ketuk atau seret), bar evaluasi, ulasan otomatis, klasifikasi langkah (Brilian sampai Blunder), akurasi per pemain, grafik evaluasi, kartu pelatih dengan panah langkah terbaik, mesin live 3 variasi, jelajah variasi, nama pembukaan, impor PGN/FEN/berkas .pgn/URL Lichess.
+**Belajar:** teka-teki (649 puzzle Lichess: skakmat dalam 1 sampai 4+, promosi, menangkan material, permainan akhir, taktik), 10 latihan permainan akhir melawan Stockfish (skakmat dasar, oposisi, Lucena, Philidor, dll), dan "Pelajari dari kesalahan" yang mengambil langkah keliru dari game yang baru Anda analisis.
+
+**Analisis:** Papan interaktif (ketuk atau seret), bar evaluasi, ulasan otomatis, klasifikasi langkah (Brilian sampai Blunder), akurasi per pemain, grafik evaluasi, kartu pelatih dengan panah langkah terbaik, mesin live 3 variasi, jelajah variasi, nama pembukaan, impor PGN/FEN/berkas .pgn/URL Lichess.
 
 ## Batasan
 - Klasifikasi dan akurasi adalah perkiraan (win% ala Lichess; Brilian/Hebat/Terlewat berupa heuristik), tidak identik dengan Chess.com.
@@ -21,4 +23,4 @@ Papan interaktif (ketuk atau seret), bar evaluasi, ulasan otomatis, klasifikasi 
 - Untuk game selesai dan posisi latihan, bukan bantuan di game rated.
 
 ## Lisensi pihak ketiga
-Stockfish.js (GPL-3.0), chess.js (BSD-2), bidak cburnett (CC BY-SA 3.0), data pembukaan lichess-org/chess-openings (CC0), glif jempol dari Material Design Icons (Apache-2.0). Karena memuat Stockfish, distribusi ulang mengikuti GPL-3.0.
+Stockfish.js (GPL-3.0), chess.js (BSD-2), bidak cburnett (CC BY-SA 3.0), data pembukaan lichess-org/chess-openings (CC0), data teka-teki dari Lichess Open Database (CC0; subset diambil dari repo FeXd/puzzle-chess), glif jempol dari Material Design Icons (Apache-2.0). Karena memuat Stockfish, distribusi ulang mengikuti GPL-3.0.

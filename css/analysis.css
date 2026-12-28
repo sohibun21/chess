@@ -47,8 +47,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 #evalbar.flipped .eval-txt.on-black { top: auto; bottom: 0; }
 
 /* ---- Papan ---- */
-#boardWrap { position: relative; width: var(--bs); height: var(--bs); flex: none; user-select: none; touch-action: none; }
-#board { position: absolute; inset: 0; display: grid; grid-template: repeat(8, 1fr) / repeat(8, 1fr); border-radius: 3px; overflow: hidden; }
+#boardWrap, #lboardWrap { position: relative; width: var(--bs); height: var(--bs); flex: none; user-select: none; touch-action: none; }
+#board, #lboard { position: absolute; inset: 0; display: grid; grid-template: repeat(8, 1fr) / repeat(8, 1fr); border-radius: 3px; overflow: hidden; }
 .sq { position: relative; }
 .sq.light { background: var(--sq-light); }
 .sq.dark { background: var(--sq-dark); }
@@ -68,7 +68,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .badge { position: absolute; right: -9%; top: -9%; width: 38%; height: 38%; z-index: 4; pointer-events: none; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .5)); }
 .badge .cico { width: 100%; height: 100%; display: block; }
 .cico { display: block; flex: none; }
-#arrows { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+#arrows, #larrows { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
 
 /* ---- Pemain ---- */
 .player { display: flex; align-items: center; gap: 10px; min-height: 30px; padding-left: 36px; width: calc(var(--bs) + 36px); }
@@ -173,9 +173,69 @@ dialog textarea, dialog input { width: 100%; }
   .settings .btn { grid-column: 1 / -1; }
   .eline .pv { white-space: normal; }
 }
-#boardWrap { -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+#boardWrap, #lboardWrap { -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
 input[type=file] { width: 100%; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { #evalWhite, #progressFill { transition: none; } }
 
 /* Kartu tidak boleh menyusut di dalam panel yang bisa di-scroll */
 .side > * { flex: none; }
+
+/* ---- Tab bagian aplikasi ---- */
+.viewtabs { display: flex; gap: 4px; padding: 0 20px; background: var(--panel-2); border-bottom: 1px solid var(--line); }
+.tab { background: none; border: 0; border-bottom: 3px solid transparent; padding: 11px 18px; font-weight: 700; color: var(--muted); }
+.tab:hover { color: var(--text); }
+.tab.active { color: var(--text); border-bottom-color: var(--green); }
+
+/* ---- Belajar ---- */
+.lcol .player { padding-left: 0; width: var(--bs); }
+.sq.mark::before { content: ""; position: absolute; inset: 0; background: rgba(255, 170, 0, .5); }
+.sq.bad::before { content: ""; position: absolute; inset: 0; background: rgba(235, 70, 55, .6); }
+.hub-title { margin: 0; font-size: 20px; }
+.hub-item { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; background: var(--panel); border: 1px solid transparent; border-radius: 8px; padding: 14px; }
+.hub-item:hover:not(:disabled) { border-color: var(--green); background: #2b2a27; }
+.hub-item:disabled { opacity: .5; cursor: not-allowed; }
+.hub-item img { width: 44px; height: 44px; flex: none; background: var(--sq-dark); border-radius: 8px; padding: 4px; }
+.hub-item span { display: flex; flex-direction: column; gap: 3px; }
+.hub-item small { color: var(--muted); font-size: 12.5px; line-height: 1.35; }
+.lhead { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+.lhead h2 { margin: 0; font-size: 18px; }
+.lfilters { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.lfilters label { display: flex; flex-direction: column; gap: 4px; color: var(--muted); font-size: 12.5px; }
+.pz-info { margin-bottom: 8px; color: var(--muted); }
+.lfeed { padding: 10px 12px; border-radius: 6px; background: #1d1c1a; border-left: 4px solid #55524d; line-height: 1.4; }
+.lfeed.ok { border-left-color: var(--green); }
+.lfeed.bad { border-left-color: #fa412d; }
+.lfeed.info { border-left-color: #5c8bb0; }
+.row-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.row-btns .btn:disabled { opacity: .45; cursor: not-allowed; }
+.eg-group { font-weight: 700; margin-bottom: 6px; }
+.eg-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; text-align: left; background: #2d2b28; border: 0; border-radius: 6px; padding: 10px 12px; margin-top: 6px; }
+.eg-item:hover { background: #3a3835; }
+.eg-main { display: flex; flex-direction: column; gap: 2px; }
+.eg-main small { color: var(--muted); }
+.tag { flex: none; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 10px; }
+.tag.win { background: #2f4a1d; color: #b6e08a; }
+.tag.draw { background: #3a3a1f; color: #f0e7a0; }
+.eg-goal { line-height: 1.5; }
+.tips { margin-top: 6px; color: #d6d5d2; }
+.tips summary { cursor: pointer; color: var(--green); }
+.tips ul { margin: 6px 0 0; padding-left: 20px; }
+.eg-moves { color: #d6d5d2; line-height: 1.6; word-break: break-word; }
+.seg { display: flex; gap: 6px; }
+.segbtn { flex: 1; background: #3a3835; border: 0; border-radius: 6px; padding: 9px 8px; font-weight: 600; }
+.segbtn.on { background: var(--green); color: #1b2410; }
+.cdot { display: inline-flex; }
+.ctitle { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; }
+
+@media (max-width: 1000px) {
+  .viewtabs { padding: 0 12px; }
+  .lcol { width: 100%; align-items: center; }
+  .lcol .player { width: var(--bs); }
+  #learnView .side { order: 0; }
+}
+
+/* perbaikan tata letak Belajar */
+.lfilters label { min-width: 0; }
+.lfilters select { width: 100%; min-width: 0; }
+.lhead { align-items: flex-start; }
+.lhead .link { text-align: left; }

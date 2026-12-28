@@ -4,6 +4,7 @@ import {
   parseInput, classifyGame, summarize, winPct, evLabel, pvToSan, epd,
   CLASSES, CLASS_ORDER, classIcon,
 } from './core.js';
+import { initLearn, showLearn, leaveLearn } from './learn.js';
 
 const $ = (id) => document.getElementById(id);
 const FILES = 'abcdefgh';
@@ -566,6 +567,7 @@ async function init() {
   $('engineToggle').onchange = () => { if (!$('engineToggle').checked && live) live.stop(); render(); };
   $('depthSel').onchange = async () => { S.depth = +$('depthSel').value; await store.set({ depth: S.depth }); };
   document.addEventListener('keydown', (e) => {
+    if (document.body.dataset.view !== 'analysis') return;
     if ($('importDlg').open || /TEXTAREA|INPUT|SELECT/.test(document.activeElement.tagName)) return;
     if (e.key === 'ArrowLeft') { prev(); e.preventDefault(); }
     else if (e.key === 'ArrowRight') { next(); e.preventDefault(); }
@@ -573,11 +575,24 @@ async function init() {
     else if (e.key === 'End') { toEnd(); e.preventDefault(); }
     else if (e.key === 'f' || e.key === 'F') { S.flipped = !S.flipped; render(); }
   });
-  document.addEventListener('pointerdown', (e) => { if (!e.target.closest('#promo') && !e.target.closest('#board')) $('promo').classList.add('hidden'); });
+  document.addEventListener('pointerdown', (e) => { if (!e.target.closest('#promo') && !e.target.closest('#board') && !e.target.closest('#lboard')) $('promo').classList.add('hidden'); });
 
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     navigator.serviceWorker.register('sw.js').catch(() => {});
   }
+  // ----- Tab Analisis / Belajar -----
+  initLearn({ getAnalysis: () => (S.review && S.game && S.game.moves.length ? { game: S.game, review: S.review, evals: S.evals } : null) });
+  const setView = (v) => {
+    document.body.dataset.view = v;
+    $('analysisView').classList.toggle('hidden', v !== 'analysis');
+    $('learnView').classList.toggle('hidden', v !== 'learn');
+    $('topActions').classList.toggle('hidden', v !== 'analysis');
+    document.querySelectorAll('#viewTabs .tab').forEach((t) => t.classList.toggle('active', t.dataset.view === v));
+    $('promo').classList.add('hidden');
+    if (v === 'learn') { if (live) live.stop(); showLearn(); } else { leaveLearn(); render(); }
+  };
+  document.querySelectorAll('#viewTabs .tab').forEach((t) => { t.onclick = () => setView(t.dataset.view); });
+  document.body.dataset.view = 'analysis';
   window.__S = S; // untuk pengujian
   render();
   if (saved.pendingPgn) {

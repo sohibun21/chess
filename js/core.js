@@ -194,7 +194,7 @@ export function classifyGame(game, evals, openings = {}) {
       else cls = 'blunder';
 
       // Hebat: satu-satunya langkah bagus (alternatif terbaik ke-2 jauh lebih buruk)
-      if ((cls === 'best' || cls === 'excellent') && before.lines[1] && wB < 90) {
+      if ((cls === 'best' || cls === 'excellent') && before.lines[1] && wB < 97) {
         const w2 = moverPct(before.lines[1].ev, color);
         // gunakan evaluasi langkah yang dimainkan bila bukan best
         const wPlayed = cls === 'best' ? wB : wA;
