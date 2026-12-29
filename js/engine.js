@@ -1,5 +1,5 @@
 // Pembungkus UCI untuk Stockfish (Web Worker). Eval dikonversi ke sudut pandang PUTIH.
-import { terminalEval } from './core.js';
+import { terminalEval } from './core.js?v=8';
 
 const ENGINE_PATH = 'engine/stockfish-19-lite-single.js';
 

@@ -1,5 +1,5 @@
 // Logika inti analisis: tanpa DOM, sehingga bisa diuji di Node.
-import { Chess } from '../lib/chess.js';
+import { Chess } from '../lib/chess.js?v=8';
 
 export const VAL = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
 

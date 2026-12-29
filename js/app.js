@@ -1,10 +1,11 @@
-import { Chess } from '../lib/chess.js';
-import { Engine } from './engine.js';
+import { Chess } from '../lib/chess.js?v=8';
+import { Engine } from './engine.js?v=8';
 import {
   parseInput, classifyGame, summarize, winPct, evLabel, pvToSan, epd,
   CLASSES, CLASS_ORDER, classIcon,
-} from './core.js';
-import { initLearn, showLearn, leaveLearn } from './learn.js';
+} from './core.js?v=8';
+import { initLearn, showLearn, leaveLearn } from './learn.js?v=8';
+import { APP_VERSION } from './version.js?v=8';
 
 const $ = (id) => document.getElementById(id);
 const FILES = 'abcdefgh';
@@ -540,7 +541,7 @@ function setupImportDialog() {
 
 // ---------- Inisialisasi ----------
 async function init() {
-  try { S.openings = await (await fetch('lib/openings.json')).json(); } catch { S.openings = {}; }
+  try { S.openings = await (await fetch('lib/openings.json?v=8')).json(); } catch { S.openings = {}; }
   const saved = await store.get(['depth', 'pendingPgn']);
   if (saved.depth) { S.depth = +saved.depth; $('depthSel').value = String(S.depth); }
   S.game = parseInput(new Chess().fen());
@@ -577,8 +578,18 @@ async function init() {
   });
   document.addEventListener('pointerdown', (e) => { if (!e.target.closest('#promo') && !e.target.closest('#board') && !e.target.closest('#lboard')) $('promo').classList.add('hidden'); });
 
+  const ver = document.getElementById('appVer'); if (ver) ver.textContent = APP_VERSION;
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
+    const hadController = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((reg) => reg.update()).catch(() => {});
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!hadController) return; // pemasangan pertama, bukan pembaruan
+      const bar = document.createElement('div');
+      bar.className = 'updatebar';
+      bar.innerHTML = '<span>Versi baru terpasang.</span><button class="btn primary" id="btnReload">Muat ulang</button>';
+      document.body.appendChild(bar);
+      document.getElementById('btnReload').onclick = () => location.reload();
+    });
   }
   // ----- Tab Analisis / Belajar -----
   initLearn({ getAnalysis: () => (S.review && S.game && S.game.moves.length ? { game: S.game, review: S.review, evals: S.evals } : null) });

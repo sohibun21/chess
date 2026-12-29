@@ -1,9 +1,9 @@
 // Tab "Belajar": teka-teki, permainan akhir, dan latihan dari kesalahan sendiri.
-import { Chess } from '../lib/chess.js';
-import { Board } from './board.js';
-import { Engine } from './engine.js';
-import { ENDGAMES } from './endgames.js';
-import { CLASSES, classIcon, evLabel, evToCp, moverPct, pvToSan, uciToSan } from './core.js';
+import { Chess } from '../lib/chess.js?v=8';
+import { Board } from './board.js?v=8';
+import { Engine } from './engine.js?v=8';
+import { ENDGAMES } from './endgames.js?v=8';
+import { CLASSES, classIcon, evLabel, evToCp, moverPct, pvToSan, uciToSan } from './core.js?v=8';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -75,7 +75,7 @@ const PZ = { cur: null, theme: 'all', level: 'all', streak: 0 };
 
 async function loadPuzzles() {
   if (L.puzzles) return L.puzzles;
-  const raw = await (await fetch('data/puzzles.json')).json();
+  const raw = await (await fetch('data/puzzles.json?v=8')).json();
   L.puzzles = raw.map(([id, fen, moves, rating, theme]) => ({ id, fen, moves: moves.split(' '), rating, theme }));
   return L.puzzles;
 }

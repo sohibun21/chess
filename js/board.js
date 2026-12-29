@@ -1,6 +1,6 @@
 // Papan catur interaktif yang dipakai fitur Belajar (teka-teki, permainan akhir, pelajari kesalahan).
-import { Chess } from '../lib/chess.js';
-import { classIcon } from './core.js';
+import { Chess } from '../lib/chess.js?v=8';
+import { classIcon } from './core.js?v=8';
 
 const FILES = 'abcdefgh';
 const PIECE_IMG = (color, type) => `pieces/${color}${type.toUpperCase()}.svg`;
